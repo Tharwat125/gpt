@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tharwat GPT - لوحة ابتكار المحتوى</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-area">
+                <h2>Tharwat GPT</h2>
+                <p>منصة صناعة الأفكار الإعلانية الرقمية</p>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-btn active" onclick="switchTab('generator')">💡 مولد الأفكار</button>
+                <button class="nav-btn" onclick="switchTab('favorites')">⭐ الأفكار المفضلة</button>
+                <button class="nav-btn" onclick="switchTab('history')">📜 سجل العمليات</button>
+            </nav>
+            <div class="sidebar-footer">
+                <p>نسخة مخصصة للمحتوى الإعلاني الاحترافي</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section id="generator-tab" class="tab-content active">
+                <header class="section-header">
+                    <h1>توليد الأفكار والتوجيهات البصرية</h1>
+                    <p>قم بتهيئة الخيارات بالأسفل للحصول على أفكار تصميمية وموجهات ذكاء اصطناعي متكاملة.</p>
+                </header>
+
+                <form id="generator-form" class="config-form" onsubmit="event.preventDefault();">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="brand-select">العلامة التجارية <span class="required">*</span></label>
+                            <select id="brand-select" onchange="updatePostTypes()" required>
+                                <option value="ghalya">Ghalya Bazaar (غالية بازار)</option>
+                                <option value="hamees">Hamees (هميس)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="post-type-select">نوع المنشور <span class="required">*</span></label>
+                            <select id="post-type-select" required>
+                                </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-name">اسم الحدث / الحملة</label>
+                            <input type="text" id="event-name" placeholder="مثال: بازار الصيف السنوي / كولكشن العيد">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-date">تاريخ الحدث</label>
+                            <input type="text" id="event-date" placeholder="مثال: 25 - 28 يوليو 2026">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event-location">مكان الحدث</label>
+                            <input type="text" id="event-location" placeholder="مثال: فندق كمبنسكي القاهرة">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone-number">رقم التواصل / الخط الساخن</label>
+                            <input type="text" id="phone-number" placeholder="مثال: 19XXX أو رابط الواتساب">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="marketing-goal">الهدف التسويقي</label>
+                            <input type="text" id="marketing-goal" placeholder="مثال: زيادة الحجوزات، نشر الوعي">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="target-audience">الجمهور المستهدف</label>
+                            <input type="text" id="target-audience" placeholder="مثال: السيدات المهتمات بالموضة والجمال">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="additional-notes">ملاحظات إضافية / تفاصيل خاصة</label>
+                            <textarea id="additional-notes" rows="2" placeholder="أي تفاصيل ترغب بدمجها داخل فكرة التصميم..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="actions-row">
+                        <button type="button" class="btn btn-primary" onclick="generateIdea()">✨ توليد فكرة إعلانية</button>
+                        <button type="button" class="btn btn-secondary" onclick="generateMultipleIdeas(5)">⚡ توليد 5 أفكار دفعة واحدة</button>
+                    </div>
+                </form>
+
+                <div id="results-container" class="results-container">
+                    </div>
+            </section>
+
+            <section id="favorites-tab" class="tab-content">
+                <header class="section-header">
+                    <h1>الأفكار المفضلة</h1>
+                    <p>الأفكار الإعلانية والموجهات التي قمت بحفظها للرجوع إليها لاحقاً.</p>
+                </header>
+                <div id="favorites-container" class="results-container">
+                    <p class="empty-message">لا توجد أفكار محفوظة في المفضلة حالياً.</p>
+                </div>
+            </section>
+
+            <section id="history-tab" class="tab-content">
+                <header class="section-header">
+                    <h1>سجل العمليات</h1>
+                    <p>قائمة بآخر الأفكار التي تم توليدها خلال الجلسة الحالية.</p>
+                </header>
+                <div id="history-container" class="results-container">
+                    <p class="empty-message">السجل فارغ تماماً.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast">تم النسخ بنجاح!</div>
+
+    <script src="ideas.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+:root {
+  /* لوحة ألوان عصرية واحترافية جديدة */
+  --bg-dark-main: #0f172a;       /* Slate 900 */
+  --bg-dark-card: #1e293b;       /* Slate 800 */
+  --bg-dark-sidebar: #0b1329;    /* أغمق قليلاً للتمييز */
+  --border-color: #334155;       /* Slate 700 */
+  --text-primary: #f8fafc;       /* Slate 50 */
+  --text-secondary: #94a3b8;     /* Slate 400 */
+  --accent-color: #8b5cf6;       /* Violet 500 - بديل للأزرق المعتاد */
+  --accent-hover: #7c3aed;       /* Violet 600 */
+  --success-color: #10b981;      /* Emerald 500 */
+  --gold-color: #f59e0b;
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-dark-main);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  line-height: 1.6;
+  -webkit-tap-highlight-color: transparent; /* تحسين تجربة الضغط على الهواتف */
+}
+
+/* Dashboard Layout */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: row; /* افتراضي للشاشات الكبيرة */
+}
+
+/* Sidebar Styling */
+.sidebar {
+  width: 280px;
+  background-color: var(--bg-dark-sidebar);
+  border-right: 1px solid var(--border-color); /* تعديل الاتجاه للموقع العربي/الإنجليزي */
+  display: flex;
+  flex-direction: column;
+  padding: 2rem 1.5rem;
+  flex-shrink: 0;
+}
+
+.logo-area h2 {
+  color: var(--text-primary);
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.logo-area p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 2.5rem;
+}
+
+.nav-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  flex-grow: 1;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  text-align: right;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.2s ease-in-out;
+  font-weight: 500;
+  width: 100%;
+}
+
+.nav-btn:hover {
+  background-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.nav-btn.active {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.sidebar-footer {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  text-align: center;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+  margin-top: 1rem;
+}
+
+/* Main Content Area */
+.main-content {
+  flex-grow: 1;
+  padding: 2.5rem;
+  overflow-y: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.section-header {
+  margin-bottom: 2rem;
+}
+
+.section-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: var(--text-secondary);
+}
+
+/* Config Form Grid */
+.config-form {
+  background-color: var(--bg-dark-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 2.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.form-group label .required {
+  color: #ef4444;
+}
+
+.form-group input, .form-group select, .form-group textarea {
+  background-color: var(--bg-dark-main);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 0.75rem;
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+  width: 100%; /* ضمان عدم خروج العناصر عن الحاوية */
+}
+
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2); /* تأثير تركيز ناعم متناسق مع اللون الجديد */
+}
+
+.actions-row {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Buttons System */
+.btn {
+  padding: 0.85rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.2s, transform 0.1s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center; /* لتوسيط المحتوى داخل الزر على الموبايل */
+  gap: 0.5rem;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--accent-color);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background-color: #475569; /* متناسق مع امتداد Slate */
+}
+
+.btn-success {
+  background-color: var(--success-color);
+  color: #ffffff;
+}
+
+.btn-danger {
+  background-color: #ef4444;
+  color: #ffffff;
+}
+
+.btn-small {
+  padding: 0.5rem 1rem;
+  font-size: 0.85rem;
+  border-radius: 6px;
+}
+
+/* Results Cards Architecture */
+.results-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.empty-message {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--text-secondary);
+  background-color: var(--bg-dark-card);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+}
+
+.idea-card {
+  background-color: var(--bg-dark-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+}
+
+.idea-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.badge-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap; /* لمنع كسر التصميم في الشاشات الصغيرة جداً */
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+.badge-ghalya {
+  background-color: #f43f5e;
+  color: white;
+}
+
+.badge-hamees {
+  background-color: #6d28d9; /* درجة موف داكنة متناسقة */
+  color: white;
+}
+
+.badge-type {
+  background-color: var(--border-color);
+  color: var(--text-primary);
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.idea-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* تحسين التجاوب الداخلي */
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.meta-block {
+  background-color: var(--bg-dark-main);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.meta-block h3 {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.25rem;
+}
+
+.meta-block p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.color-swatch-container {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.color-bubble {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid #ffffff33;
+}
+
+/* AI Prompt Block Special Styling */
+.prompt-block {
+  background-color: #0f172a;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.prompt-block-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.prompt-block h3 {
+  color: var(--accent-color); /* ربطها بالهوية الجديدة */
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.prompt-textarea {
+  width: 100%;
+  background-color: #020617;
+  color: #34d399; /* لون أخضر برمجي مريح */
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  padding: 1rem;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  resize: none;
+  direction: ltr;
+  text-align: left;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem; /* وضعها في زاوية متناسقة */
+  left: 1.5rem;  /* ممتدة بشكل متجاوب على الهواتف */
+  text-align: center;
+  background-color: var(--success-color);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+@media (min-width: 640px) {
+  .toast {
+    left: auto; /* إلغاء التمدد الكامل على الشاشات الأكبر */
+    width: max-content;
+  }
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==========================================================================
+   تعديلات حاسمة للتجاوب الكامل 100% مع شاشات الهواتف المحمولة (Responsive Grid)
+   ========================================================================== */
+@media (max-width: 900px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+  
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.25rem 1rem;
+  }
+  
+  .logo-area {
+    text-align: center;
+  }
+  
+  .logo-area p {
+    margin-bottom: 1.25rem;
+  }
+  
+  .nav-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .nav-btn {
+    width: auto;
+    flex: 1 1 calc(50% - 0.5rem); /* ترتيب الأزرار في صفين متساويين على الموبايل */
+    text-align: center;
+    padding: 0.65rem 0.75rem;
+    font-size: 0.9rem;
+  }
+  
+  .sidebar-footer {
+    display: none; /* إخفاء الفوتر في الموبايل لتوفير المساحة */
+  }
+  
+  .main-content {
+    padding: 1.25rem 1rem;
+  }
+  
+  .section-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .section-header h1 {
+    font-size: 1.6rem;
+  }
+  
+  .config-form {
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  
+  .form-grid {
+    grid-template-columns: 1fr; /* جعل الحقول تحت بعضها تماماً لتسهيل الكتابة */
+    gap: 1rem;
+  }
+  
+  .actions-row {
+    flex-direction: column; /* جعل الأزرار تأخذ العرض الكامل للموبايل */
+    gap: 0.75rem;
+  }
+  
+  .actions-row .btn {
+    width: 100%; 
+  }
+  
+  .idea-card {
+    padding: 1.25rem;
+  }
+  
+  .idea-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .card-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  
+  .idea-grid {
+    grid-template-columns: 1fr; /* عرض حقل البيانات كامل العرض على الشاشات الصغيرة */
+    gap: 1rem;
+  }
+}
+
+/* تحسينات إضافية للهواتف الصغيرة جداً (أقل من 400px) */
+@media (max-width: 400px) {
+  .nav-btn {
+    flex: 1 1 100%; /* زر واحد لكل سطر لسهولة الضغط */
+  }
+}
